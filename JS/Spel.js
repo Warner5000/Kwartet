@@ -1,9 +1,8 @@
 function setup() {
   canvas = createCanvas(windowWidth, windowHeight);
-  background('#c6c5c4');
+  scherm = new Voorscherm();
 }
 
 function draw() {
-  fill('#000000');
-  
+    scherm.toon();
 }
