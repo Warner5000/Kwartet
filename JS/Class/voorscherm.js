@@ -1,6 +1,11 @@
 class Voorscherm {
   constructor() {
     this.kleur = "#c6c5c4";
+
+    this.speler1 = new Button(70, 335, 365, 55, "black", "#444444", "Speler 1");
+    this.speler2 = new Button(70, 415, 365, 55, "black", "#444444", "Speler 2");
+    this.speler3 = new Button(70, 495, 365, 55, "black", "#444444", "Speler 3");
+    this.speler4 = new Button(70, 575, 365, 55, "black", "#444444", "Speler 4");
   }
 
   toon() {
