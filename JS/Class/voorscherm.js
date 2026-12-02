@@ -1,17 +1,18 @@
 class Voorscherm {
   constructor() {
-    this.kleur = "#c6c5c4";
+    this.backgroundcolor = "#c6c5c4";
+    this.buttoncolor = "#6f7676";
   }
 
   toon() {
-    background(this.kleur);
+    background(this.backgroundcolor);
 
         // Titelvak
         fill(0);
         rect(50, 40, 300, 120, 25);
 
         // Kader voor spelers
-        fill("#6f7676");
+        fill(this.buttoncolor);
         rect(55, 315, 400, 335, 20);
 
         // Vakken Speler 1 t/m 4
