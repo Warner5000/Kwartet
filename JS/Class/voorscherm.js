@@ -1,41 +1,84 @@
 function preload() {
   Background = loadImage("images/backgrounds/background-castle.png");
 }
+
 class Voorscherm {
   constructor() {
     this.kleur = "#c6c5c4";
-
-    this.speler1 = new Button(70, 335, 365, 55, "black", "#444444", "Speler 1");
-    this.speler2 = new Button(70, 415, 365, 55, "black", "#444444", "Speler 2");
-    this.speler3 = new Button(70, 495, 365, 55, "black", "#444444", "Speler 3");
-    this.speler4 = new Button(70, 575, 365, 55, "black", "#444444", "Speler 4");
+    this.spelers = ["", "", "", ""];
+    this.actieveSpeler = -1;
   }
 
   toon() {
     image(Background, 0, 0, width, height);
 
-        // Titelvak
-        fill(0);
-        rect(50, 40, 300, 120, 25);
+    // Titelvak
+    fill(0);
+    rect(50, 40, 300, 120, 25);
+    fill("#ffffff");
+    textAlign(CENTER, CENTER);
+    textSize(30);
+    text("Spelers", 50, 55, 300, 40);
 
-        // Kader voor spelers
-        fill("#6f7676");
-        rect(55, 375, 500, 400, 20);
+    // Kader voor spelers
+    fill("#6f7676");
+    rect(55, 375, 500, 400, 20);
 
-        // Vakken Speler 1 t/m 4
-        fill(0);
-        rect(70, 375, 470, 100, 10);
-        rect(70, 500, 470, 100, 10);
-        rect(70, 625, 470, 100, 10);
-        rect(70, 750, 470, 100, 10);
+    // Invoervakken voor de spelers
+    for (let i = 0; i < this.spelers.length; i++) {
+      const y = 375 + i * 125;
+      const isActief = this.actieveSpeler === i;
 
-        // Startknop-vlak
-        rect(width - 480, height - 140, 450, 105, 25);
+      fill(isActief ? "#444444" : "black");
+      stroke(isActief ? "#ffffff" : "#888888");
+      strokeWeight(isActief ? 2 : 1);
+      rect(70, y, 470, 100, 10);
+      noStroke();
 
-        //buttons
-        this.speler1.teken();
-        this.speler2.teken();
-        this.speler3.teken();
-        this.speler4.teken();
+      textSize(20);
+      textAlign(LEFT, CENTER);
+      fill(this.spelers[i] ? "#ffffff" : "#aaaaaa");
+      const naam = this.spelers[i] || `Speler ${i + 1}`;
+      text(naam, 85, y, 440, 100);
+
+      if (isActief && frameCount % 60 < 30) {
+        const cursorX = 85 + textWidth(this.spelers[i] || "");
+        stroke("#ffffff");
+        line(cursorX, y + 35, cursorX, y + 65);
+        noStroke();
+      }
+    }
+
+    // Startknop-vlak
+    fill(0);
+    rect(width - 480, height - 140, 450, 105, 25);
+  }
+
+  muisGeklikt(x, y) {
+    for (let i = 0; i < this.spelers.length; i++) {
+      const spelerY = 375 + i * 125;
+      if (x >= 70 && x <= 540 && y >= spelerY && y <= spelerY + 100) {
+        this.actieveSpeler = i;
+        return;
+      }
+    }
+    this.actieveSpeler = -1;
+  }
+
+  verwerkToets(toets) {
+    if (this.actieveSpeler < 0 || toets.length !== 1 || toets < " ") {
+      return;
+    }
+
+    const nieuweNaam = this.spelers[this.actieveSpeler] + toets;
+    if (textWidth(nieuweNaam) <= 440) {
+      this.spelers[this.actieveSpeler] = nieuweNaam;
+    }
+  }
+
+  verwijderLaatsteLetter() {
+    if (this.actieveSpeler >= 0) {
+      this.spelers[this.actieveSpeler] = this.spelers[this.actieveSpeler].slice(0, -1);
+    }
   }
 }
