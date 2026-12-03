@@ -1,3 +1,7 @@
+function preload() {
+  Background = loadImage("images/backgrounds/background-castle.png");
+}
+
 class Voorscherm {
   constructor() {
     this.kleur = "#c6c5c4";
@@ -9,7 +13,7 @@ class Voorscherm {
   }
 
   toon() {
-    background(this.kleur);
+    image(Background, 0, 0, width, height);
 
         // Titelvak
         fill(0);
@@ -22,11 +26,8 @@ class Voorscherm {
         // Vakken Speler 1 t/m 4
         fill(0);
         rect(70, 335, 365, 55, 10);
-
         rect(70, 415, 365, 55, 10);
-
         rect(70, 495, 365, 55, 10);
-
         rect(70, 575, 365, 55, 10);
 
         // Startknop-vlak
