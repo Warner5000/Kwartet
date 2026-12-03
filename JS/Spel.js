@@ -20,5 +20,5 @@ function keyPressed() {
   if (keyCode === BACKSPACE) {
     scherm.verwijderLaatsteLetter();
     return false;
-  }
+  } 
 }
