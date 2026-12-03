@@ -1,7 +1,6 @@
 function preload() {
   Background = loadImage("images/backgrounds/background-castle.png");
 }
-
 class Voorscherm {
   constructor() {
     this.kleur = "#c6c5c4";
@@ -21,14 +20,14 @@ class Voorscherm {
 
         // Kader voor spelers
         fill("#6f7676");
-        rect(55, 315, 400, 335, 20);
+        rect(55, 375, 500, 400, 20);
 
         // Vakken Speler 1 t/m 4
         fill(0);
-        rect(70, 335, 365, 55, 10);
-        rect(70, 415, 365, 55, 10);
-        rect(70, 495, 365, 55, 10);
-        rect(70, 575, 365, 55, 10);
+        rect(70, 375, 470, 100, 10);
+        rect(70, 500, 470, 100, 10);
+        rect(70, 625, 470, 100, 10);
+        rect(70, 750, 470, 100, 10);
 
         // Startknop-vlak
         rect(width - 480, height - 140, 450, 105, 25);
