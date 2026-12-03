@@ -6,3 +6,19 @@ function setup() {
 function draw() {
     scherm.toon();
 }
+
+function mousePressed() {
+  scherm.muisGeklikt(mouseX, mouseY);
+}
+
+function keyTyped() {
+  scherm.verwerkToets(key);
+  return false;
+}
+
+function keyPressed() {
+  if (keyCode === BACKSPACE) {
+    scherm.verwijderLaatsteLetter();
+    return false;
+  }
+}
