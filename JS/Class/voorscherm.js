@@ -31,5 +31,11 @@ class Voorscherm {
 
         // Startknop-vlak
         rect(width - 480, height - 140, 450, 105, 25);
+
+        //buttons
+        this.speler1.teken();
+        this.speler2.teken();
+        this.speler3.teken();
+        this.speler4.teken();
   }
 }
