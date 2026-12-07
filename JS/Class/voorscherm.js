@@ -1,9 +1,8 @@
 class Voorscherm {
   constructor() {
-    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff","#6f7676", "Spel Starten", 15);
+    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff", "#6f7676", "Spel Starten", 15);
+    this.textvak = new Textvak(70, 375);
     this.kleur = "#c6c5c4";
-    this.spelers = ["", "", "", ""];
-    this.actieveSpeler = -1;
   }
 
   toon() {
@@ -22,60 +21,19 @@ class Voorscherm {
     fill("#6f7676");
     rect(55, 375, 500, 400, 20);
 
-    // Invoervakken voor de spelers
-    for (let i = 0; i < this.spelers.length; i++) {
-      const y = 375 + i * 125;
-      const isActief = this.actieveSpeler === i;
-
-      fill(isActief ? "#444444" : "black");
-      stroke(isActief ? "#ffffff" : "#888888");
-      strokeWeight(isActief ? 2 : 1);
-      rect(70, y, 470, 100, 10);
-      noStroke();
-
-      textSize(20);
-      textAlign(LEFT, CENTER);
-      fill(this.spelers[i] ? "#ffffff" : "#aaaaaa");
-      const naam = this.spelers[i] || `Speler ${i + 1}`;
-      text(naam, 85, y, 440, 100);
-
-      if (isActief && frameCount % 60 < 30) {
-        const cursorX = 85 + textWidth(this.spelers[i] || "");
-        stroke("#ffffff");
-        line(cursorX, y + 35, cursorX, y + 65);
-        noStroke();
-      }
-    }
+    this.textvak.toon();
     this.nextbutton.teken();
-
   }
 
   muisGeklikt(x, y) {
-    for (let i = 0; i < this.spelers.length; i++) {
-      const spelerY = 375 + i * 125;
-      if (x >= 70 && x <= 540 && y >= spelerY && y <= spelerY + 100) {
-        this.actieveSpeler = i;
-        return;
-      }
-    }
-    this.actieveSpeler = -1;
+    this.textvak.muisGeklikt(x, y);
   }
 
   verwerkToets(toets) {
-    if (this.actieveSpeler < 0 || toets.length !== 1 || toets < " ") {
-      return;
-    }
-
-    const nieuweNaam = this.spelers[this.actieveSpeler] + toets;
-    if (textWidth(nieuweNaam) <= 440) {
-      this.spelers[this.actieveSpeler] = nieuweNaam;
-    }
+    this.textvak.verwerkToets(toets);
   }
 
   verwijderLaatsteLetter() {
-    if (this.actieveSpeler >= 0) {
-      this.spelers[this.actieveSpeler] = this.spelers[this.actieveSpeler].slice(0, -1);
-    }
+    this.textvak.verwijderLaatsteLetter();
   }
-
 }
