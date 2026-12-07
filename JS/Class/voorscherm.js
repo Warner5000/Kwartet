@@ -18,7 +18,10 @@ class Voorscherm {
     fill("#ffffff");
     textAlign(CENTER, CENTER);
     textSize(40);
-    text("Spelers", 50, 80, 300, 40);
+    text("Supermarkt", 60, 60, 300, 40);
+    textAlign(CENTER, CENTER);
+    textSize(40);
+    text("Kwartet", 60, 105, 300, 40);
 
     // Kader voor spelers
     fill("#6f7676");
