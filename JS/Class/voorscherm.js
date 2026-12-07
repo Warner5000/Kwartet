@@ -17,12 +17,12 @@ class Voorscherm {
     rect(50, 40, 300, 120, 25);
     fill("#ffffff");
     textAlign(CENTER, CENTER);
-    textSize(30);
-    text("Spelers", 50, 55, 300, 40);
+    textSize(40);
+    text("Spelers", 50, 80, 300, 40);
 
     // Kader voor spelers
     fill("#6f7676");
-    rect(55, 375, 500, 400, 20);
+    rect(55, 360, 500, 500, 20);
 
     // Invoervakken voor de spelers
     for (let i = 0; i < this.spelers.length; i++) {
