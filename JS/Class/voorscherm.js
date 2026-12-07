@@ -10,7 +10,7 @@ class Voorscherm {
     image(Background, 0, 0, width, height);
 
     // Titelvak
-    fill();
+    fill(0);
     rect(50, 40, 300, 120, 25);
     fill("#ffffff");
     textAlign(CENTER, CENTER);
