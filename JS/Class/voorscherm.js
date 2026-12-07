@@ -20,7 +20,7 @@ class Voorscherm {
 
     // Kader voor spelers
     fill("#6f7676");
-    rect(55, 375, 500, 400, 20);
+    rect(55, 360, 500, 505, 20);
 
     // Invoervakken voor de spelers
     for (let i = 0; i < this.spelers.length; i++) {
