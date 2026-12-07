@@ -1,9 +1,6 @@
-function preload() {
-  Background = loadImage("images/backgrounds/background-castle.png");
-}
-
 class Voorscherm {
   constructor() {
+    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff","#6f7676", "Spel Starten", 15);
     this.kleur = "#c6c5c4";
     this.spelers = ["", "", "", ""];
     this.actieveSpeler = -1;
@@ -48,10 +45,8 @@ class Voorscherm {
         noStroke();
       }
     }
+    this.nextbutton.teken();
 
-    // Startknop-vlak
-    fill(0);
-    rect(width - 480, height - 140, 450, 105, 25);
   }
 
   muisGeklikt(x, y) {
@@ -81,4 +76,5 @@ class Voorscherm {
       this.spelers[this.actieveSpeler] = this.spelers[this.actieveSpeler].slice(0, -1);
     }
   }
+
 }

@@ -1,3 +1,7 @@
+function preload() {
+  Background = loadImage("images/backgrounds/background-castle.png");
+}
+
 function setup() {
   canvas = createCanvas(windowWidth, windowHeight);
   scherm = new Voorscherm();

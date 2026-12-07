@@ -1,12 +1,13 @@
 class Button {
-  constructor(x,y,l,b,k,ko,t) {
+  constructor(x,y,l,b,kleur,kleurOver,tekst,round) {
   this.lengte = l;
   this.breedte = b;
-  this.kleur = k;
-  this.kleurOver = ko;
+  this.kleur = kleur;
+  this.kleurOver = kleurOver;
   this.x = x;
   this.y = y;
-  this.buttonTekst = t;
+  this.buttonTekst = tekst;
+  this.round = round;
   }
   
   muisOver() {
@@ -26,7 +27,7 @@ class Button {
     else {
       fill(this.kleur);
     }
-    rect(this.x,this.y,this.lengte,this.breedte);
+    rect(this.x,this.y,this.lengte,this.breedte,this.round);
     fill('black');
     textSize(20);
     textAlign(CENTER,CENTER);    
