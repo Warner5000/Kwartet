@@ -1,66 +1,70 @@
 class Textvak {
-  constructor(x = 70, y = 375) {
+  constructor(x, y, b, l, kleur, kleurMuisOp, voortekst, round) {
     this.x = x;
     this.y = y;
-    this.breedte = 470;
-    this.hoogte = 100;
-    this.afstand = 125;
-    this.spelers = ["", "", "", ""];
-    this.actieveSpeler = -1;
+    this.breedte = b;
+    this.hoogte = l;
+    this.kleur = kleur;
+    this.kleurMuisOp = kleurMuisOp;
+    this.voortekst = voortekst;
+    this.round = round;
+    this.tekst = "";
+    this.actief = true;
   }
 
   toon() {
-    for (let i = 0; i < this.spelers.length; i++) {
-      const spelerY = this.y + i * this.afstand;
-      const isActief = this.actieveSpeler === i;
-
-      fill(isActief ? "#444444" : "black");
-      stroke(isActief ? "#ffffff" : "#888888");
-      strokeWeight(isActief ? 2 : 1);
-      rect(this.x, spelerY, this.breedte, this.hoogte, 10);
+    var tekst = this.tekst || this.voortekst;
+    //als muis boven het vak
+    if (this.actief == true) {
+      //vak
+      fill(this.kleurMuisOp);
+      stroke("#ffffff");
+      rect(this.x, this.y, this.breedte, this.hoogte, this.round);
       noStroke();
 
+      //tekst
       textSize(20);
       textAlign(LEFT, CENTER);
-      fill(this.spelers[i] ? "#ffffff" : "#aaaaaa");
-      const naam = this.spelers[i] || `Speler ${i + 1}`;
-      text(naam, this.x + 15, spelerY, this.breedte - 30, this.hoogte);
+      fill("#ffffff");
+      text(tekst, this.x + 15, this.y, this.breedte - 30, this.hoogte);
+    }
 
-      if (isActief && frameCount % 60 < 30) {
-        const cursorX = this.x + 15 + textWidth(this.spelers[i] || "");
-        stroke("#ffffff");
-        line(cursorX, spelerY + 35, cursorX, spelerY + 65);
-        noStroke();
-      }
+    //Als niet boven vak
+    else {
+      //vak
+      fill(this.kleur);
+      stroke("#888888");
+      rect(this.x, this.y, this.breedte, this.hoogte, this.round);
+      noStroke();
+
+      //tekst
+      textSize(20);
+      textAlign(LEFT, CENTER);
+      fill("#aaaaaa");
+      text(tekst, this.x + 15, this.y, this.breedte - 30, this.hoogte);
     }
   }
-
+  
   muisGeklikt(x, y) {
-    for (let i = 0; i < this.spelers.length; i++) {
-      const spelerY = this.y + i * this.afstand;
-      if (x >= this.x && x <= this.x + this.breedte &&
-          y >= spelerY && y <= spelerY + this.hoogte) {
-        this.actieveSpeler = i;
-        return;
-      }
-    }
-    this.actieveSpeler = -1;
+    this.actief =
+      x >= this.x && x <= this.x + this.breedte &&
+      y >= this.y && y <= this.y + this.hoogte;
   }
-
+  //als toets akoord
   verwerkToets(toets) {
-    if (this.actieveSpeler < 0 || toets.length !== 1 || toets < " ") {
+    if (!this.actief || toets.length !== 1 || toets < " ") {
       return;
     }
-
-    const nieuweNaam = this.spelers[this.actieveSpeler] + toets;
-    if (textWidth(nieuweNaam) <= this.breedte - 30) {
-      this.spelers[this.actieveSpeler] = nieuweNaam;
+    const nieuweTekst = this.tekst + toets;
+    //past binnen vak?
+    if (textWidth(nieuweTekst) <= this.breedte - 30) {
+      this.tekst = nieuweTekst;
     }
   }
 
   verwijderLaatsteLetter() {
-    if (this.actieveSpeler >= 0) {
-      this.spelers[this.actieveSpeler] = this.spelers[this.actieveSpeler].slice(0, -1);
+    if (this.actief) {
+      this.tekst = this.tekst.slice(0, -1);
     }
   }
 }
