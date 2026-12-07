@@ -10,12 +10,13 @@ class Voorscherm {
     image(Background, 0, 0, width, height);
 
     // Titelvak
-    fill(0);
+    fill();
     rect(50, 40, 300, 120, 25);
     fill("#ffffff");
     textAlign(CENTER, CENTER);
-    textSize(30);
-    text("Spelers", 50, 55, 300, 40);
+    textSize(40);
+    text("Supermarkt", 60, 60, 300, 40);
+    text("Kwartet", 60, 105, 300, 40);
 
     // Kader voor spelers
     fill("#6f7676");
