@@ -1,6 +1,6 @@
 class Speler {
   constructor(naam) {
-    this.naam = naam;
+    this.naam = naam.trim() || "Speler";
     this.kaarten = [];
     this.kwartetten = [];
   }
@@ -22,20 +22,21 @@ class Speler {
     return this.kaarten.splice(index, 1)[0];
   }
 
+  pakKaart(kaart) {
+    this.kaarten.push(kaart);
+  }
+
   controleerKwartetten() {
     const categorieen = [];
 
-    for (let i = 0; i < this.kaarten.length; i++) {
-      const categorie = this.kaarten[i].categorie;
-      if (!categorieen.includes(categorie)) {
-        categorieen.push(categorie);
+    for (const kaart of this.kaarten) {
+      if (!categorieen.includes(kaart.categorie)) {
+        categorieen.push(kaart.categorie);
       }
     }
 
-    for (let i = 0; i < categorieen.length; i++) {
-      const categorie = categorieen[i];
+    for (const categorie of categorieen) {
       const kaarten = this.kaarten.filter((kaart) => kaart.categorie === categorie);
-
       if (kaarten.length === 4) {
         this.kaarten = this.kaarten.filter((kaart) => kaart.categorie !== categorie);
         this.kwartetten.push(categorie);
