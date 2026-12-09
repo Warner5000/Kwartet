@@ -1,13 +1,13 @@
 class Voorscherm {
   constructor() {
     //(x,y,l,b,kleur,kleurOver,tekst,round)
-    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff", "#6f7676", "Spel Starten", 15);
+    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#000000", "#6f7676", "Spel Starten", 15);
 
     //(x, y, b, l, kleur, kleurMuisOp, voortekst, round)
-    this.textvak1 = new Textvak(70, 390, 430, 75, "black", "#444444", "Speler 1", 10);
-    this.textvak2 = new Textvak(70, 485, 430, 75, "black", "#444444", "Speler 2", 10);
-    this.textvak3 = new Textvak(70, 580, 430, 75, "black", "#444444", "Speler 3", 10);
-    this.textvak4 = new Textvak(70, 675, 430, 75, "black", "#444444", "Speler 4", 10);
+    this.textvak1 = new Textvak(70, 395, 460, 100, "black", "#444444", "Speler 1", 10);
+    this.textvak2 = new Textvak(70, 515, 460, 100, "black", "#444444", "Speler 2", 10);
+    this.textvak3 = new Textvak(70, 635, 460, 100, "black", "#444444", "Speler 3", 10);
+    this.textvak4 = new Textvak(70, 755, 460, 100, "black", "#444444", "Speler 4", 10);
 
     this.textvak1.actief = false;
     this.textvak2.actief = false;
@@ -29,7 +29,7 @@ class Voorscherm {
 
   //vak achter textvak
     fill("#6f7676");
-    rect(55, 375, 500, 400, 20);
+    rect(55, 375, 490, 500, 20);
 
     this.textvak1.toon();
     this.textvak2.toon();
