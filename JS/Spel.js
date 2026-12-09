@@ -1,24 +1,7 @@
 function preload() {
   Background = loadImage("images/backgrounds/background-castle.png");
   SpelschermAchtergrond = loadImage("images/backgrounds/background-supermarkt.png");
-}
-
-class KwartetSpel {
-  toon() {
-    image(SpelschermAchtergrond, 0, 0, width, height);
-
-    fill(0);
-    rect(50, 40, 300, 120, 25);
-
-    fill("#ffffff");
-    textAlign(CENTER, CENTER);
-    textSize(40);
-    text("Het spel", 50, 40, 300, 120);
-  }
-
-  muisGeklikt() {}
-  verwerkToets() {}
-  verwijderLaatsteLetter() {}
+  KwartetSpritesheet = loadImage("images/Spritesheet kaartjes/photo-grid-4x6.png");
 }
 
 function setup() {
