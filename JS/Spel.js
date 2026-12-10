@@ -1,18 +1,16 @@
-// p5.js laadt de afbeeldingen voordat het spel wordt gestart.
 function preload() {
   Background = loadImage("images/backgrounds/background-castle.png");
   SpelschermAchtergrond = loadImage("images/backgrounds/background-supermarkt.png");
   KwartetSpritesheet = loadImage("images/Spritesheet kaartjes/photo-grid-4x6.png");
 }
 
-// Maak het canvas en toon eerst het startscherm.
 function setup() {
   canvas = createCanvas(windowWidth, windowHeight);
   scherm = new Voorscherm();
 }
 
-// p5.js roept draw steeds opnieuw aan om het huidige scherm te tekenen.
 function draw() {
+  //checkt welke scherm actief
   scherm.toon();
 }
 
@@ -21,13 +19,11 @@ function mousePressed() {
   scherm.muisGeklikt(mouseX, mouseY);
 }
 
-// Geef gewone toetsaanslagen door, bijvoorbeeld voor de spelersnamen.
 function keyTyped() {
   scherm.verwerkToets(key);
   return false;
 }
 
-// Verwerk Backspace apart, zodat een speler zijn naam kan aanpassen.
 function keyPressed() {
   if (keyCode === BACKSPACE) {
     scherm.verwijderLaatsteLetter();

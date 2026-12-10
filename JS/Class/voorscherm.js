@@ -1,14 +1,26 @@
 class Voorscherm {
   constructor() {
+    //(x,y,l,b,kleur,kleurOver,tekst,round)
     this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff", "#6f7676", "Spel Starten", 15);
 
-    this.textvakken = [];
+    //(x, y, b, l, kleur, kleurMuisOp, voortekst, round)
+    this.textvak1 = new Textvak(70, 390, 430, 75, "black", "#444444", "Speler 1", 10);
+    this.textvak2 = new Textvak(70, 485, 430, 75, "black", "#444444", "Speler 2", 10);
+    this.textvak3 = new Textvak(70, 580, 430, 75, "black", "#444444", "Speler 3", 10);
+    this.textvak4 = new Textvak(70, 675, 430, 75, "black", "#444444", "Speler 4", 10);
 
-    for (let i = 0; i < 4; i++) {
-      const textvak = new Textvak(70, 390 + i * 95, 430, 75, "black", "#444444", `Speler ${i + 1}`, 10);
-      textvak.actief = false;
-      this.textvakken.push(textvak);
-    }
+    this.textvak1.actief = false;
+    this.textvak2.actief = false;
+    this.textvak3.actief = false;
+    this.textvak4.actief = false;
+    //array van de textvakken
+    this.textvakken = [
+      this.textvak1,
+      this.textvak2,
+      this.textvak3,
+      this.textvak4
+    ];
+    this.aantalTekstVakken = this.textvakken.length;
   }
 
   toon() {
@@ -25,7 +37,7 @@ class Voorscherm {
     fill("#6f7676");
     rect(55, 375, 500, 400, 20);
 
-    for (let i = 0; i < this.textvakken.length; i++) {
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
       this.textvakken[i].toon();
     }
 
@@ -34,26 +46,38 @@ class Voorscherm {
 
   muisGeklikt(x, y) {
     if (this.nextbutton.muisOver()) {
-      const namen = this.textvakken.map((textvak, i) =>
-        textvak.tekst.trim() || `Speler ${i + 1}`
-      );
+      const namen = [];
+
+      for (let i = 0; i < this.aantalTekstVakken; i++) {
+        const ingevoerdeNaam = this.textvakken[i].tekst.trim();
+        let naam = ingevoerdeNaam;
+        
+        //als niks word ingevuld
+        if (naam === "") {
+          naam = "Speler " + (i + 1);
+        }
+
+        namen.push(naam);
+      }
+
+      //start nieuw kwartetspel
       scherm = new KwartetSpel(namen);
       return;
     }
 
-    for (let i = 0; i < this.textvakken.length; i++) {
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
       this.textvakken[i].muisGeklikt(x, y);
     }
   }
 
   verwerkToets(toets) {
-    for (let i = 0; i < this.textvakken.length; i++) {
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
       this.textvakken[i].verwerkToets(toets);
     }
   }
 
   verwijderLaatsteLetter() {
-    for (let i = 0; i < this.textvakken.length; i++) {
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
       this.textvakken[i].verwijderLaatsteLetter();
     }
   }
