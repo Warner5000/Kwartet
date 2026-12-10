@@ -34,8 +34,13 @@ function keyPressed() {
 // Beheert de kaarten, beurten, spelregels en schermen van een volledige ronde.
 class KwartetSpel {
   constructor(namen) {
-    // Maak maximaal vier spelers en initialiseer de toestand van de beurt.
-    this.spelers = namen.slice(0, 4).map((naam, index) => new Speler(naam || `Speler ${index + 1}`));
+    //maak 4 nieuwe spelers aan
+    this.spelers = [
+      new Speler(namen[0] || "Speler 1"),
+      new Speler(namen[1] || "Speler 2"),
+      new Speler(namen[2] || "Speler 3"),
+      new Speler(namen[3] || "Speler 4")
+    ];
     this.huidigeSpeler = 0;
     this.geselecteerdeKaart = null;
     this.geselecteerdeSpeler = null;
@@ -52,7 +57,7 @@ class KwartetSpel {
     this.pot = this.kaartPot();
   }
 
-  // Maak vier kaarten voor elke categorie; de rij en kolom verwijzen naar het spritesheet.
+  //maakt een array categorieen aan, en in die array zit een array van 4 kaarten.
   maakKaarten() {
     const categorieen = [
       ["Bakkerij", ["Brood", "Croissant", "Beschuit", "Krentenbol"]],
@@ -63,46 +68,53 @@ class KwartetSpel {
       ["Snacks", ["Chocolade", "snoepjes", "koekjes", "ijs"]]
     ];
 
+    // je wilt een volledige lijst van 24 kaarten
     const kaarten = [];
     for (let rij = 0; rij < categorieen.length; rij++) {
       const categorie = categorieen[rij][0];
+      //elke rij, nu elke kolom
       for (let kolom = 0; kolom < 4; kolom++) {
         kaarten.push(new KwartetKaart(categorie, categorieen[rij][1][kolom], kolom, rij));
       }
     }
     return kaarten;
+    //resultaat Array van alle kaartjes.
   }
 
-  // Schud de stapel met het Fisher-Yates-algoritme.
   schudKaarten() {
-    for (let i = this.kaarten.length - 1; i > 0; i--) {
-      const willekeurigeIndex = Math.floor(Math.random() * (i + 1));
-      [this.kaarten[i], this.kaarten[willekeurigeIndex]] =
-        [this.kaarten[willekeurigeIndex], this.kaarten[i]];
-    }
+    this.kaarten.sort(() => Math.random() - 0.5);
   }
 
   // Geef iedere speler vier kaarten en bewaar de rest als trekstapel.
   kaartPot() {
+    let spelerIndex = 0;
+
     for (let i = 0; i < 16; i++) {
-      this.spelers[i % this.spelers.length].pakKaart(this.kaarten[i]);
+      this.spelers[spelerIndex].pakKaart(this.kaarten[i]);
+
+      spelerIndex++;
+
+      if (spelerIndex === this.spelers.length) {
+        spelerIndex = 0;
+      }
     }
 
     for (const speler of this.spelers) {
       speler.controleerKwartetten();
     }
+
     return this.kaarten.slice(16);
   }
 
-  // Kies welk spelbeeld getoond wordt: normaal spel, wisselscherm of eindscherm.
+  //welk spelscherm moet getoont worden?
   toon() {
     image(SpelschermAchtergrond, 0, 0, width, height);
-
+// als spel is afgelopen, dan eindscherm.
     if (this.spelAfgelopen) {
       this.eindScherm.toon(this.spelers);
       return;
     }
-
+//als de fase niet spelen is, dan het wisselscherm, 
     if (this.fase !== "spelen") {
       this.wisselScherm.toon(
         this.fase,
@@ -119,15 +131,20 @@ class KwartetSpel {
 
   // Teken de spelerslijst, met hun handgrootte en behaalde kwartetten.
   toonSpelers() {
-    const panelBreedte = Math.min(300, Math.max(230, width * 0.22));
-    const x = width - panelBreedte - 24;
+
+    const ZijschermBreedte
+     = Math.min(300, Math.max(230, width * 0.22));
+    const x = width - ZijschermBreedte
+     - 24;
     fill("#ffffff");
-    rect(x, 24, panelBreedte, Math.min(430, height - 48), 15);
+    rect(x, 24, ZijschermBreedte
+      , Math.min(430, height - 48), 15);
 
     fill(0);
     textAlign(CENTER, TOP);
     textSize(22);
-    text("Spelers", x, 38, panelBreedte, 35);
+    text("Spelers", x, 38, ZijschermBreedte
+      , 35);
 
     const rijHoogte = 74;
     for (let i = 0; i < this.spelers.length; i++) {
@@ -141,29 +158,36 @@ class KwartetSpel {
       } else {
         fill("#dddddd");
       }
-      rect(x + 12, y, panelBreedte - 24, 62, 10);
+      rect(x + 12, y, ZijschermBreedte
+         - 24, 62, 10);
 
       fill(0);
       textAlign(LEFT, CENTER);
       textSize(17);
-      text(speler.naam, x + 24, y + 8, panelBreedte - 150, 24);
+      text(speler.naam, x + 24, y + 8, ZijschermBreedte
+         - 150, 24);
       textSize(14);
       textAlign(RIGHT, CENTER);
-      text(`${speler.kaarten.length} kaarten`, x + panelBreedte - 120, y + 8, 96, 24);
-      text(`${speler.kwartetten.length} kwartetten`, x + panelBreedte - 120, y + 32, 96, 24);
+      text(`${speler.kaarten.length} kaarten`, x + ZijschermBreedte
+         - 120, y + 8, 96, 24);
+      text(`${speler.kwartetten.length} kwartetten`, x + ZijschermBreedte
+         - 120, y + 32, 96, 24);
     }
 
     fill(0);
     textAlign(CENTER, CENTER);
     textSize(15);
-    text(`Trekstapel: ${this.pot.length}`, x + 12, 385, panelBreedte - 24, 35);
+    text(`Trekstapel: ${this.pot.length}`, x + 12, 385, ZijschermBreedte
+       - 24, 35);
   }
 
   // Teken de kaarten van de huidige speler en markeer een geselecteerde kaart.
   toonHand() {
     const speler = this.spelers[this.huidigeSpeler];
-    const panelBreedte = Math.min(300, Math.max(230, width * 0.22));
-    const panelRechts = panelBreedte + 48;
+    const ZijschermBreedte
+     = Math.min(300, Math.max(230, width * 0.22));
+    const panelRechts = ZijschermBreedte
+     + 48;
     const handBreedte = width - panelRechts - 24;
     const handHoogte = height - 48;
     const startX = 24;
@@ -206,8 +230,10 @@ class KwartetSpel {
 
   // Toon de korte instructie of terugkoppeling onder de kaarten.
   toonBericht() {
-    const panelBreedte = Math.min(300, Math.max(230, width * 0.22));
-    const berichtBreedte = width - panelBreedte - 72;
+    const ZijschermBreedte
+     = Math.min(300, Math.max(230, width * 0.22));
+    const berichtBreedte = width - ZijschermBreedte
+     - 72;
     fill(0);
     textAlign(CENTER, BOTTOM);
     textSize(17);
@@ -244,8 +270,10 @@ class KwartetSpel {
     }
 
     const speler = this.spelers[this.huidigeSpeler];
-    const panelBreedte = Math.min(300, Math.max(230, width * 0.22));
-    const handBreedte = width - panelBreedte - 72;
+    const ZijschermBreedte
+     = Math.min(300, Math.max(230, width * 0.22));
+    const handBreedte = width - ZijschermBreedte
+     - 72;
     const startX = 24;
     const startY = 128;
     const marge = 10;
@@ -277,7 +305,8 @@ class KwartetSpel {
     }
 
     // Een tweede klik op een andere speler voert de kaartvraag uit.
-    const spelersX = width - panelBreedte - 24;
+    const spelersX = width - ZijschermBreedte
+     - 24;
     for (let i = 0; i < this.spelers.length; i++) {
       if (i === this.huidigeSpeler) {
         continue;
@@ -285,7 +314,8 @@ class KwartetSpel {
 
       const spelersY = 82 + i * 74;
       if (
-        x >= spelersX + 12 && x <= spelersX + panelBreedte - 12 &&
+        x >= spelersX + 12 && x <= spelersX + ZijschermBreedte
+         - 12 &&
         y >= spelersY && y <= spelersY + 62
       ) {
         this.geselecteerdeSpeler = i;
@@ -347,8 +377,8 @@ class KwartetSpel {
   }
 
   // Dit spel gebruikt geen toetsen tijdens de speelbeurt.
-  verwerkToets() {}
+  verwerkToets() { }
 
   // Dit spel gebruikt geen tekstinvoer tijdens de speelbeurt.
-  verwijderLaatsteLetter() {}
+  verwijderLaatsteLetter() { }
 }
