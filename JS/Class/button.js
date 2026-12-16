@@ -28,7 +28,7 @@ class Button {
       fill(this.kleur);
     }
     rect(this.x,this.y,this.lengte,this.breedte,this.round);
-    fill('black');
+    fill('white');
     textSize(20);
     textAlign(CENTER,CENTER);    
     text(this.buttonTekst,this.x,this.y,this.lengte,this.breedte);

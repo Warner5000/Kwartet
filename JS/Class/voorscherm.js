@@ -13,12 +13,19 @@ class Voorscherm {
     this.textvak2.actief = false;
     this.textvak3.actief = false;
     this.textvak4.actief = false;
+    //array van de textvakken
+    this.textvakken = [
+      this.textvak1,
+      this.textvak2,
+      this.textvak3,
+      this.textvak4
+    ];
+    this.aantalTekstVakken = this.textvakken.length;
   }
 
   toon() {
     image(Background, 0, 0, width, height);
 
-    // Titelvak
     fill(0);
     rect(50, 40, 300, 120, 25);
     fill("#ffffff");
@@ -27,41 +34,51 @@ class Voorscherm {
     text("Supermarkt", 60, 60, 300, 40);
     text("Kwartet", 60, 105, 300, 40);
 
-  //vak achter textvak
     fill("#6f7676");
     rect(55, 375, 500, 400, 20);
 
-    this.textvak1.toon();
-    this.textvak2.toon();
-    this.textvak3.toon();
-    this.textvak4.toon();
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
+      this.textvakken[i].toon();
+    }
 
     this.nextbutton.teken();
   }
 
   muisGeklikt(x, y) {
     if (this.nextbutton.muisOver()) {
-      scherm = new KwartetSpel();
+      const namen = [];
+
+      for (let i = 0; i < this.aantalTekstVakken; i++) {
+        const ingevoerdeNaam = this.textvakken[i].tekst.trim();
+        let naam = ingevoerdeNaam;
+
+        //als niks word ingevuld
+        if (naam === "") {
+          naam = "Speler " + (i + 1);
+        }
+
+        namen.push(naam);
+      }
+
+      //start nieuw kwartetspel
+      scherm = new KwartetSpel(namen);
       return;
     }
 
-    this.textvak1.muisGeklikt(x, y);
-    this.textvak2.muisGeklikt(x, y);
-    this.textvak3.muisGeklikt(x, y);
-    this.textvak4.muisGeklikt(x, y);
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
+      this.textvakken[i].muisGeklikt(x, y);
+    }
   }
 
   verwerkToets(toets) {
-    this.textvak1.verwerkToets(toets);
-    this.textvak2.verwerkToets(toets);
-    this.textvak3.verwerkToets(toets);
-    this.textvak4.verwerkToets(toets);
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
+      this.textvakken[i].verwerkToets(toets);
+    }
   }
 
   verwijderLaatsteLetter() {
-    this.textvak1.verwijderLaatsteLetter();
-    this.textvak2.verwijderLaatsteLetter();
-    this.textvak3.verwijderLaatsteLetter();
-    this.textvak4.verwijderLaatsteLetter();
+    for (let i = 0; i < this.aantalTekstVakken; i++) {
+      this.textvakken[i].verwijderLaatsteLetter();
+    }
   }
 }
