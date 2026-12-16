@@ -2,6 +2,7 @@ function preload() {
   Background = loadImage("images/backgrounds/background-castle.png");
   SpelschermAchtergrond = loadImage("images/backgrounds/background-supermarkt.png");
   KwartetSpritesheet = loadImage("images/Spritesheet kaartjes/photo-grid-4x6.png");
+  BackgroundUitleg = loadImage("images/backgrounds/Uitleg kwartet.png");
 }
 
 function setup() {
