@@ -1,32 +1,28 @@
 quartet
-<<<<<<< HEAD
+# Mokerdikke Kwartet
 
-HET PLAN:
+Een lokaal kwartetspel voor vier spelers.
 
-beginscherm, zodra je spel opent, kunnen kiezen uit aantal spelers, namen invullen en spel starten.
-als spel begonnen is
-S
-kwartet: -4 kaarten per kwartet -8 kwartetten -2, 3 of 4 players
+## Starten
 
-Spelregels:
+Open `index.html` via een lokale webserver. Vul vier namen in en klik op **Spel Starten**.
 
-2-4 spelers
-Iedere speler begint met 4 kaarten
-Overige kaarten op de pot
-Een speler vraagt aan een andere speler of hij een bepaalde kaart heeft. (Vrager moet al een kaart van deze categorie hebben.)
-Als de andere speler die kaart niet heeft moet de vrager een kaart pakken van de trekstapel.
-Als een categorie compleet is krijgt deze speler een punt.
-Het spel stopt als alle kaarten op zijn.
-Speler met meeste kwartetsets wint.
-======= Mokerdikke kwartet game,
+## Spelregels
 
-Plan:
-2-4 Spelers
-Je krijgt een punt per kwartet, Speler met de meeste punten wint.
-We gebruiken 8 sets van 4 kaarten.
-Spelregels staan hier boven.
-Er zijn klikbare knoppen, je kan op de kaart klikken welke kaart je graag wil vragen. Ook kan je daarna op een speler klikken. Er komt ook nog een klikbare knop om je naam in te voeren en het spel te joinen.
-Op het startmenu komt te staan dat het een kwartet is, de klikbare knoppen om je naam in te voeren en te joinen en er komt te staan wie er allemaal meespelen. 
+- Het spel heeft 24 kaarten verdeeld over 6 kwartetten.
+- Iedere speler begint met 4 kaarten.
+- De overige 8 kaarten liggen op de trekstapel.
+- Kies een kaart uit je eigen hand en vraag die kaart aan een andere speler.
+- Heeft die speler de kaart, dan ontvang je hem en mag je opnieuw vragen.
+- Heeft die speler de kaart niet, dan zie je eerst welke kaart je van de trekstapel pakt. Daarna geef je het apparaat door aan de volgende speler, die zelf kan aangeven wanneer die klaar is.
+- Heb je alle 4 kaarten van een categorie, dan worden ze automatisch als kwartet weggehaald en krijgt de speler 1 punt.
+- Het spel eindigt wanneer alle 6 kwartetten compleet zijn, of wanneer de trekstapel leeg is en geen speler meer kaarten heeft.
+- De speler met de meeste kwartetten wint.
 
+## Klassen
 
-b2458482ee9041594bb3e367a52b7286ec0b29a7
+- `KwartetSpel` beheert de spelstatus, beurten en regels.
+- `KaartVraagResultaat` voert een kaartvraag uit en bewaart of de kaart bij een andere speler is gevonden of van de trekstapel is getrokken.
+- `WisselScherm` toont de getrokken kaart en de overdracht naar de volgende speler.
+- `EindScherm` toont de winnaar en de eindstand.
+- `Speler` en `KwartetKaart` houden speler- en kaartgegevens bij.
