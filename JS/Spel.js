@@ -4,6 +4,10 @@ function preload() {
 }
 
 class KwartetSpel {
+  constructor() {
+    // Maak de knop hier één keer aan
+    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#000000", "#6f7676", "Ga terug", 15);
+  }
   toon() {
     image(SpelschermAchtergrond, 0, 0, width, height);
 
@@ -14,6 +18,15 @@ class KwartetSpel {
     textAlign(CENTER, CENTER);
     textSize(40);
     text("Het spel", 50, 40, 300, 120);
+
+    this.nextbutton.teken();
+  }
+
+    muisGeklikt(x, y) {
+    if (this.nextbutton.muisOver()) {
+      scherm = Voorscherm.js(); 
+      return;
+    }
   }
 
   muisGeklikt() {}
@@ -29,6 +42,7 @@ function setup() {
 function draw() {
     scherm.toon();
 }
+
 //Voorscherm functies
 function mousePressed() {
   scherm.muisGeklikt(mouseX, mouseY);
