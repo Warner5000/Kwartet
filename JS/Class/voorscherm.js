@@ -1,7 +1,8 @@
 class Voorscherm {
   constructor() {
     //(x,y,l,b,kleur,kleurOver,tekst,round)
-    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#ffffff", "#6f7676", "Spel Starten", 15);
+    this.nextbutton = new Button(width - 480, height - 140, 450, 105, "#444444", "#6f7676", "Spel Starten", 15);
+    this.uitlegknop = new Button(width - 480, 20, 450, 105, "#444444", "#6f7676", "Uitleg spel", 15);
 
     //(x, y, b, l, kleur, kleurMuisOp, voortekst, round)
     this.textvak1 = new Textvak(70, 390, 430, 75, "black", "#444444", "Speler 1", 10);
@@ -42,9 +43,15 @@ class Voorscherm {
     }
 
     this.nextbutton.teken();
+    this.uitlegknop.teken();
   }
 
   muisGeklikt(x, y) {
+    if (this.uitlegknop.muisOver()) {
+      scherm = new UitlegScherm();
+      return;
+    }
+
     if (this.nextbutton.muisOver()) {
       const namen = [];
 
@@ -62,6 +69,7 @@ class Voorscherm {
 
       //start nieuw kwartetspel
       scherm = new KwartetSpel(namen);
+
       return;
     }
 
