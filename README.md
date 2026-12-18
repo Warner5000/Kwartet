@@ -12,7 +12,7 @@ Open `index.html` via een lokale webserver. Vul vier namen in en klik op **Spel 
 - Het spel heeft 24 kaarten verdeeld over 6 kwartetten.
 - Iedere speler begint met 4 kaarten.
 - De overige 8 kaarten liggen op de trekstapel.
-- Kies een kaart uit je eigen hand en vraag die kaart aan een andere speler.
+- Kies een kaart uit je hand om een categorie te kiezen. Kies daarna een kaart uit die categorie die je zelf nog niet hebt, en vraag die aan een andere speler.
 - Heeft die speler de kaart, dan ontvang je hem en mag je opnieuw vragen.
 - Heeft die speler de kaart niet, dan zie je eerst welke kaart je van de trekstapel pakt. Daarna geef je het apparaat door aan de volgende speler, die zelf kan aangeven wanneer die klaar is.
 - Heb je alle 4 kaarten van een categorie, dan worden ze automatisch als kwartet weggehaald en krijgt de speler 1 punt.

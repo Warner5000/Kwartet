@@ -43,6 +43,7 @@ class KwartetSpel {
     ];
     this.huidigeSpeler = 0;
     this.geselecteerdeKaart = null;
+    this.gevraagdeKaart = null;
     this.geselecteerdeSpeler = null;
     this.bericht = "Kies een kaart uit je hand.";
     this.fase = "spelen";
@@ -59,13 +60,14 @@ class KwartetSpel {
 
   //maakt een array categorieen aan, en in die array zit een array van 4 kaarten.
   maakKaarten() {
+
     const categorieen = [
-      ["Bakkerij", ["Brood", "Croissant", "Beschuit", "Krentenbol"]],
-      ["Fruit", ["Appel", "Aardbei", "Banaan", "Sinaasappel"]],
-      ["Zuivel", ["Melk", "Kaas", "Yoghurt", "Boter"]],
-      ["Dranken", ["Koffie", "thee", "Koffie (bonen)", "water"]],
-      ["Groente", ["tomaat", "wortel", "komkommer", "paprika"]],
-      ["Snacks", ["Chocolade", "snoepjes", "koekjes", "ijs"]]
+      ["Bakkerij", ["Brood", "Croissant", "Krentenbol", "Beschuit"]],
+      ["Fruit", ["Sinaasappel", "Aardbei", "Appel", "Banaan"]],
+      ["Zuivel", ["Melk", "Yoghurt", "Boter", "Kaas"]],
+      ["Dranken", ["Thee", "Water", "Koffie", "Sinaasappelsap"]],
+      ["Groente", ["Tomaat", "Wortel", "Komkommer", "Paprika"]],
+      ["Snacks", ["Koekjes", "Snoepjes", "Chocolade", "IJs"]]
     ];
 
     // je wilt een volledige lijst van 24 kaarten
@@ -114,6 +116,10 @@ class KwartetSpel {
       this.eindScherm.toon(this.spelers);
       return;
     }
+    if (this.fase === "kaartKiezen") {
+      this.toonKaartKiezen();
+      return;
+    }
 //als de fase niet spelen is, dan het wisselscherm,
     if (this.fase !== "spelen") {
       this.wisselScherm.toon(
@@ -127,6 +133,92 @@ class KwartetSpel {
     this.toonSpelers();
     this.toonHand();
     this.toonBericht();
+  }
+
+  kaartKeuzeLayout() {
+    const opties = this.kaarten.filter((kaart) =>
+      kaart.categorie === this.geselecteerdeKaart.categorie &&
+      !this.spelers[this.huidigeSpeler].heeftKaart(kaart)
+    );
+    const paneelBreedte = Math.min(560, width - 40);
+    const paneelHoogte = Math.min(height - 40, 180 + opties.length * 62);
+    const paneelX = (width - paneelBreedte) / 2;
+    const paneelY = (height - paneelHoogte) / 2;
+    const knopX = paneelX + 32;
+    const knopBreedte = paneelBreedte - 64;
+    const keuzes = opties.map((kaart, index) => ({
+      kaart,
+      x: knopX,
+      y: paneelY + 92 + index * 62,
+      breedte: knopBreedte,
+      hoogte: 50
+    }));
+
+    return {
+      opties,
+      paneelX,
+      paneelY,
+      paneelBreedte,
+      paneelHoogte,
+      keuzes,
+      terugY: paneelY + paneelHoogte - 44
+    };
+  }
+
+  toonKaartKiezen() {
+    const layout = this.kaartKeuzeLayout();
+    fill("#ffffff");
+    rect(
+      layout.paneelX,
+      layout.paneelY,
+      layout.paneelBreedte,
+      layout.paneelHoogte,
+      20
+    );
+    fill(0);
+    textAlign(CENTER, CENTER);
+    textSize(25);
+    text(
+      `Welke kaart uit ${this.geselecteerdeKaart.categorie} vraag je?`,
+      layout.paneelX + 20,
+      layout.paneelY + 16,
+      layout.paneelBreedte - 40,
+      42
+    );
+    textSize(16);
+    text(
+      "Kies een kaart die je zelf nog niet hebt.",
+      layout.paneelX + 20,
+      layout.paneelY + 55,
+      layout.paneelBreedte - 40,
+      28
+    );
+
+    for (const keuze of layout.keuzes) {
+      fill("#dddddd");
+      rect(keuze.x, keuze.y, keuze.breedte, keuze.hoogte, 10);
+      fill(0);
+      textSize(18);
+      text(keuze.kaart.naam, keuze.x + 12, keuze.y, keuze.breedte - 24, keuze.hoogte);
+    }
+
+    fill("#444444");
+    rect(
+      layout.paneelX + 32,
+      layout.terugY,
+      layout.paneelBreedte - 64,
+      32,
+      8
+    );
+    fill("#ffffff");
+    textSize(15);
+    text(
+      "Terug",
+      layout.paneelX + 32,
+      layout.terugY,
+      layout.paneelBreedte - 64,
+      32
+    );
   }
 
   // Teken de spelerslijst, met hun handgrootte en behaalde kwartetten.
@@ -204,7 +296,7 @@ class KwartetSpel {
     textSize(24);
     text(`Hand van ${speler.naam}`, 44, 42);
     textSize(15);
-    text("Klik op een kaart en daarna op een andere speler.", 44, 78);
+    text("Kies eerst een categorie en daarna een ontbrekende kaart.", 44, 78);
 
     const aantalPerRij = Math.max(1, Math.floor((handBreedte - 40 + marge) / (kaartBreedte + marge)));
     for (let i = 0; i < speler.kaarten.length; i++) {
@@ -237,7 +329,7 @@ class KwartetSpel {
     fill(0);
     textAlign(CENTER, BOTTOM);
     textSize(17);
-    text(this.bericht, 24, height - 38, berichtBreedte, 26);
+    text(this.bericht, 24, 50, berichtBreedte, 26);
   }
 
   // Verwerk klikken op kaarten, spelers en de knoppen van de tussenstappen.
@@ -269,6 +361,29 @@ class KwartetSpel {
       return;
     }
 
+    if (this.fase === "kaartKiezen") {
+      const layout = this.kaartKeuzeLayout();
+      const keuze = layout.keuzes.find((item) =>
+        x >= item.x && x <= item.x + item.breedte &&
+        y >= item.y && y <= item.y + item.hoogte
+      );
+
+      if (keuze) {
+        this.gevraagdeKaart = keuze.kaart;
+        this.fase = "spelen";
+        this.bericht = `Kies een speler om ${keuze.kaart.naam} te vragen.`;
+      } else if (
+        x >= layout.paneelX + 32 &&
+        x <= layout.paneelX + layout.paneelBreedte - 32 &&
+        y >= layout.terugY && y <= layout.terugY + 32
+      ) {
+        this.geselecteerdeKaart = null;
+        this.fase = "spelen";
+        this.bericht = "Kies een kaart uit je hand.";
+      }
+      return;
+    }
+
     const speler = this.spelers[this.huidigeSpeler];
     const ZijschermBreedte
      = Math.min(300, Math.max(230, width * 0.22));
@@ -277,9 +392,9 @@ class KwartetSpel {
     const startX = 24;
     const startY = 128;
     const marge = 10;
-    const kaartBreedte = Math.min(180, (handBreedte - 24 - marge * 4) / 5);
+    const kaartBreedte = Math.min(180, (handBreedte - 48 - marge * 4) / 5);
     const kaartHoogte = kaartBreedte * 400 / 337;
-    const aantalPerRij = Math.max(1, Math.floor((handBreedte - 16 + marge) / (kaartBreedte + marge)));
+    const aantalPerRij = Math.max(1, Math.floor((handBreedte - 40 + marge) / (kaartBreedte + marge)));
 
     // Zoek welke kaart uit de hand is aangeklikt en onthoud die keuze.
     for (let i = 0; i < speler.kaarten.length; i++) {
@@ -294,13 +409,14 @@ class KwartetSpel {
         kaartY + kaartHoogte <= height - 45
       ) {
         this.geselecteerdeKaart = speler.kaarten[i];
+        this.gevraagdeKaart = null;
         this.geselecteerdeSpeler = null;
-        this.bericht = `Kies een speler om ${this.geselecteerdeKaart.naam} te vragen.`;
+        this.fase = "kaartKiezen";
         return;
       }
     }
 
-    if (!this.geselecteerdeKaart) {
+    if (!this.gevraagdeKaart) {
       return;
     }
 
@@ -329,7 +445,7 @@ class KwartetSpel {
   vraagKaart() {
     const vragendeSpeler = this.spelers[this.huidigeSpeler];
     const gevraagdeSpeler = this.spelers[this.geselecteerdeSpeler];
-    const kaart = this.geselecteerdeKaart;
+    const kaart = this.gevraagdeKaart;
     this.kaartVraagResultaat = new KaartVraagResultaat(
       vragendeSpeler,
       gevraagdeSpeler,
@@ -344,14 +460,16 @@ class KwartetSpel {
       }
 
       this.geselecteerdeKaart = null;
+      this.gevraagdeKaart = null;
       this.geselecteerdeSpeler = null;
-      this.bericht = `${gevraagdeSpeler.naam} had ${kaart.naam}. Je mag opnieuw vragen.`;
+      this.bericht = `Goed geraden! Je krijgt ${kaart.naam} van ${gevraagdeSpeler.naam}.`;
       return;
     }
 
     // Bij een verkeerde vraag wordt de getrokken kaart eerst getoond,
     // voordat de beurt wordt overgedragen.
     this.geselecteerdeKaart = null;
+    this.gevraagdeKaart = null;
     this.geselecteerdeSpeler = null;
     this.controleerEinde();
     if (!this.spelAfgelopen) {
@@ -370,6 +488,7 @@ class KwartetSpel {
       this.spelers.every((speler) => speler.kaarten.length === 0))) {
       this.spelAfgelopen = true;
       this.geselecteerdeKaart = null;
+      this.gevraagdeKaart = null;
       this.geselecteerdeSpeler = null;
       return true;
     }
